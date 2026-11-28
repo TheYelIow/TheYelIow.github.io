@@ -24,13 +24,13 @@
     <h1>privacy policy</h1>
     <p class="updated">last updated: november 28, 2026</p>
 
-    <p>this policy covers the bots made by theyellow: <a href="#saveit">saveit</a> and <a href="#tuneitt">tuneitt</a> on telegram, and <a href="#tuneitt-discord">tuneitt</a> and <a href="#pixely">pixely</a> on discord. it explains what they store, why, and how to get it removed.</p>
+    <p>this policy covers the bots made by theyellow: <a href="#saveit">saveit</a> and <a href="#tuneitt">tuneitt</a> on telegram, and <a href="#tuneitt-discord">tuneitt</a> and <a href="#pixely">pixely</a> on discord. it explains what they store, why, for how long, and how to get it removed.</p>
 
     <h2>the short version</h2>
     <ul>
-      <li>the bots keep only what they need to work: your platform id, your settings, and a little usage data.</li>
+      <li>the bots keep only what they need to work: your platform id and username, your settings, a little usage data, and reports when something fails.</li>
       <li>no ads, no trackers, no analytics services. nothing is sold or shared for marketing.</li>
-      <li>files the bots download are deleted from the server once they are sent.</li>
+      <li>files the bots download are deleted from the server once they are sent or played.</li>
       <li>you can ask for your data to be deleted at any time.</li>
     </ul>
 
@@ -40,71 +40,74 @@
       <h3>saveit — <span class="keep-case">@SaveItApp</span> on telegram</h3>
       <p>what it stores:</p>
       <ul>
-        <li>your telegram user id, username, and when you first and last used the bot;</li>
-        <li>your settings (caption, audio, quality) and how many downloads you made per day, to keep the service fair;</li>
-        <li>for groups where the bot is enabled: the chat id, title, and who enabled it;</li>
-        <li>anti-spam state: temporary mutes and strike counts;</li>
-        <li>messages you send with <code>/report</code>, along with the link or request they refer to;</li>
-        <li>a cache of already-uploaded media (telegram file id, title, size, duration) so the same link is sent instantly next time. this cache is not tied to you;</li>
-        <li>short-lived ids for links, so buttons under a message know which link they belong to.</li>
+        <li>your telegram user id, username, and when you first and last used the bot. you are recorded only when you use it: in a private chat, with its buttons or inline, or by sending a link, a command or a mention of the bot in a group;</li>
+        <li>your settings (caption and quality) and how many downloads you made each day — the daily counts are deleted after about 30 days;</li>
+        <li>for groups where an admin used <code>/off</code> or <code>/on</code>: the chat id, title, whether the bot is on, and who switched it and when;</li>
+        <li>anti-spam state: temporary mutes and strike counts, deleted 2 days after a mute ends. after repeated spam the author gets a message with your id and username;</li>
+        <li>messages you send with <code>/report</code> (up to 1000 characters) and the bot message you replied to, kept for a year. each report is also sent to the author in telegram with your id and username, and a copy of the file you replied to;</li>
+        <li>a cache of already-sent media: the telegram file id, title, size and duration. a copy of every sent file, with its title and source link but not who asked for it, is kept in a private telegram channel only the author can open, so anyone who sends the same link later gets it instantly;</li>
+        <li>ids for links, so buttons under a message know which link they belong to — deleted after about 30 days.</li>
       </ul>
-      <p>links you send are used only to fetch the media you asked for. the bot downloads it from the source site, sends it to you, and deletes the file.</p>
+      <p>links you send are used to fetch the media you asked for. the bot downloads it from the source site, sends it to you, and deletes the file from the server. you can also call <span class="keep-case">@SaveItApp</span> in chats it is not in: it then only gets your message and the message you replied to, and saves nothing else from that chat.</p>
     </section>
 
     <section id="tuneitt">
       <h3>tuneitt — <span class="keep-case">@TuneittBot</span> on telegram</h3>
       <p>what it stores:</p>
       <ul>
-        <li>your telegram user id, username, and when you first and last used the bot;</li>
-        <li>how many tracks you downloaded per day, and your recently picked tracks so inline search can show them first;</li>
-        <li>for groups where the bot is enabled: the chat id, title, and who enabled it;</li>
-        <li>messages you send with <code>/report</code>, along with the search or link they refer to;</li>
-        <li>a cache of already-uploaded tracks (telegram file id, title, artist, duration) shared by everyone, not tied to you.</li>
+        <li>your telegram user id, username, when you first and last used the bot, and whether you blocked it. you are recorded only when you use it: in a private chat, with its buttons or inline, or by sending a link, a command or a mention of the bot in a group;</li>
+        <li>how many tracks you got each day (deleted after 90 days) and the last 30 tracks you got, so typing just <span class="keep-case">@TuneittBot</span> shows them and <code>/wave</code> can start from your latest one;</li>
+        <li>for groups where an admin used <code>/off</code> or <code>/on</code>: the chat id, title, whether the bot is on, and who switched it and when;</li>
+        <li>messages you send with <code>/report</code> and the bot message you replied to. they are sent to the author with your id and username and kept for a year;</li>
+        <li>when something goes wrong (a song isn't found, a search or download fails, a link can't be opened): an error report with your id, what you searched for or the link, and the error. it is sent to the author in telegram and kept for a year;</li>
+        <li>a cache of already-sent tracks (telegram file id, title, artist, duration) shared by everyone, not tied to you, and short ids for some links (albums, playlists) so buttons work — both deleted after 60 days.</li>
       </ul>
-      <p>search queries and links are used to find and fetch the track. the audio file is deleted from the server once it is sent.</p>
+      <p>in groups, tuneitt reads messages to spot music links and mentions of the bot, and replies with the track. other messages are ignored and their text is not saved. if you mention the bot in reply to someone's message, that message is used as the search. search text and links are used to find and fetch the track; the audio file is deleted from the server once it is sent.</p>
     </section>
 
     <section id="tuneitt-discord">
       <h3>tuneitt on discord</h3>
       <ul>
         <li>per server: settings only — the music channel, the voice channel for 24/7 mode, autoplay, and where its control panel is;</li>
-        <li>the current queue (who requested what) is kept in memory while music is playing and is gone when it stops;</li>
-        <li>audio for tracks in the queue is cached on the server briefly and then removed.</li>
+        <li>the queue, with the discord name of who added each song (shown on the card), is kept in memory only while music is playing and is forgotten when the queue is reset or the bot leaves;</li>
+        <li>audio and cover art for the playing and next track are cached on the server and removed after they play, when the bot leaves, or at the latest when it restarts.</li>
       </ul>
-      <p>in the music channel, tuneitt looks for music links in messages and plays them. messages in every other channel are ignored, nothing from them is stored, and voice is never recorded.</p>
+      <p>what you type into <code>/play</code> (also while you type, for suggestions) is sent to youtube music to find the track, and links are looked up on the site they point to. none of it is saved, except in error logs. in the music channel, tuneitt looks for music links in messages, plays them, and deletes the message to keep the channel clean. messages in every other channel are ignored, nothing from them is stored, and voice is never recorded.</p>
     </section>
 
     <section id="pixely">
       <h3>pixely on discord</h3>
       <p>pixely manages a discord server. what it stores, per server:</p>
       <ul>
-        <li>server settings (channels and roles it uses);</li>
-        <li>moderation cases: who was warned, timed out, kicked or banned, by which moderator, when, and the reason;</li>
-        <li>birthdays you set yourself with <code>/birthday</code> — only the day and month, never the year;</li>
-        <li>private rooms: the room channel, its owner, name and state.</li>
+        <li>server settings: the welcome channel and its message, the rules messages, automod options, and when birthdays were last checked;</li>
+        <li>moderation cases: warnings, timeouts, kicks, bans and unbans — including ones made directly in discord and automod's own actions (the rule and a short note like "6 messages in 5 seconds") — with the moderator, time, reason and timeout length. cases don't expire; they are kept until you or the server ask for them to be removed;</li>
+        <li>birthdays you set yourself with <code>/birthday</code> — only the day and month, never the year. other members can see them with <code>/birthday list</code>, pixely congratulates you in the chat on the day, and <code>/birthday remove</code> deletes yours;</li>
+        <li>voice rooms made with <code>/room</code>: the room channel, its owner, name, whether it is closed, and its messages in the chat — all removed when the room closes.</li>
       </ul>
-      <p>to run automod and keep a moderation log, pixely reads messages in the server. message text is checked in memory and is not saved in pixely's database. when a message is edited or deleted, pixely posts a copy to the server's log channel, which only that server's moderators can see.</p>
-      <p>server owners and moderators decide how pixely is used on their server and can see its moderation records.</p>
+      <p>to run automod and keep a moderation log, pixely reads messages in every channel it can see. message text is checked in memory and is not saved in pixely's database. pixely posts to the server's log channel when a message is edited or deleted (a copy of its text and the names of any files), when automod removes a message (with its text for invites and banned words), when someone joins, passes the "i'm not a robot" check or leaves (their discord name, avatar and account age or join date), for every moderation action with its reason and moderator, and for new voice rooms. the log channel is meant for moderators; the server's admins decide who can see it.</p>
+      <p>pixely sends you a direct message when a moderator warns, times out, kicks or bans you (with the reason), or lets you into their voice room. closing your dms or blocking pixely stops these. server owners and moderators decide how pixely is used on their server and can see its moderation records.</p>
     </section>
 
     <section id="common">
       <h2>for all bots</h2>
       <h3>why</h3>
-      <p>the data above is used only to run the bots: to answer you, keep your settings, stop spam and abuse, keep things fair under load, and fix problems. the legal basis is that it is needed to provide the service you asked for, plus a legitimate interest in keeping the bots safe and working.</p>
+      <p>the data above is used only to run the bots: to answer you, keep your settings, stop spam and abuse, keep things fair under load, fix problems, and see simple usage numbers (how many people use a bot and how many downloads come from each site). the legal basis is that it is needed to provide the service you asked for, plus a legitimate interest in keeping the bots safe and working.</p>
 
       <h3>who else sees it</h3>
       <ul>
         <li><b>telegram</b> and <b>discord</b> deliver every message and file — their own privacy policies apply;</li>
-        <li>source sites (youtube, instagram, tiktok and others) receive requests from the bot's server, not from you;</li>
+        <li>source sites and music services (youtube and youtube music, soundcloud, spotify, apple music, deezer, yandex music, instagram, tiktok and others, plus public instagram preview mirrors) get the search text, link or media id from the bot's server — never your identity;</li>
+        <li>the author, who gets <code>/report</code> messages, error reports, anti-spam alerts and daily backups as telegram messages from the bots;</li>
+        <li>on discord, people on the same server: moderators see the log channel, and members can see birthdays, room cards and who queued a song;</li>
         <li>the server the bots run on, which stores the data above.</li>
       </ul>
-      <p>no one else. data is not sold, rented or used for advertising.</p>
+      <p>no one else gets your data. it is not sold, rented or used for advertising.</p>
 
       <h3>how long</h3>
-      <p>data is kept while you use the bot. technical logs (which may include ids, links and errors) are used only for troubleshooting. a daily backup of each database is kept for up to 7 days.</p>
+      <p>your user record, settings and moderation cases are kept until you ask for them to be deleted; other data is deleted after the periods given above. on discord, a server's data stays after a bot is removed from it, until the server asks for it to be deleted. technical logs (which may include ids, usernames, server and channel names, search text, links and errors) are used only for troubleshooting. a daily backup of each telegram bot's database is kept for up to 7 days on the server, and only the latest one in a private telegram channel; the discord bots' data is not backed up.</p>
 
       <h3>your rights</h3>
-      <p>you can ask what is stored about you, ask for it to be corrected or deleted, or object to its use. on telegram, blocking the bot stops all messages from it. send a request to the contact below and it will be handled within 30 days.</p>
+      <p>you can ask what is stored about you, ask for it to be corrected or deleted, or object to its use. on telegram, blocking a bot stops all messages from it but does not delete what it stored — ask for that. deleted data is removed from the databases right away and from backups within 7 days. send a request to the contact below and it will be handled within 30 days.</p>
 
       <h3>children</h3>
       <p>the bots follow the age rules of telegram and discord and are not meant for children under 13.</p>
@@ -115,7 +118,7 @@
 
     <section id="contact">
       <h2>contact</h2>
-      <p>email <a href="mailto:hello@theyellow.dev">hello@theyellow.dev</a>, or use <code>/report</code> inside saveit or tuneitt.</p>
+      <p>email <a href="mailto:hello@theyellow.dev">hello@theyellow.dev</a>, or send <code>/report</code> in a private chat with saveit or tuneitt on telegram. for the discord bots, use the email.</p>
     </section>
 
     <footer>
